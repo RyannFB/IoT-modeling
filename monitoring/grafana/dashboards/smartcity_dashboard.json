@@ -1,0 +1,29 @@
+{
+  "dashboard": {
+    "id": null,
+    "title": "Smart City IoT Monitor",
+    "panels": [
+      {
+        "type": "graph",
+        "title": "Latência Média",
+        "targets": [
+          { "expr": "avg_over_time(http_request_duration_seconds_sum[1m])" }
+        ]
+      },
+      {
+        "type": "graph",
+        "title": "Uso de CPU",
+        "targets": [
+          { "expr": "rate(container_cpu_usage_seconds_total[1m])" }
+        ]
+      },
+      {
+        "type": "graph",
+        "title": "Tráfego de Rede",
+        "targets": [
+          { "expr": "rate(container_network_receive_bytes_total[1m])" }
+        ]
+      }
+    ]
+  }
+}
